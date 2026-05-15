@@ -1,0 +1,22 @@
+#!/bin/env lua
+
+local colors = {
+  30, 31, 32, 33, 34, 35, 36, 37,
+  90, 91, 92, 93, 94, 95, 96, 97
+}
+
+io.write("    ")
+for _, fg in pairs(colors) do
+  io.write(string.format("%3d ", fg))
+end
+io.write("\n")
+
+for _, bg in pairs(colors) do
+  local bg = bg + 10 
+  io.write(string.format(" %3d ", bg, fg))
+  for _, fg in pairs(colors) do
+    local str = string.format("\x1b[%dm\x1b[%dm # \x1b[0m ", bg, fg)
+    io.write(str)
+  end
+  io.write("\x1b[0m\n")
+end
